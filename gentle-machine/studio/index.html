@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio - The Gentle Machine</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="background"></div>
+  <div class="mist-overlay mist-overlay-1"></div>
+  <div class="mist-overlay mist-overlay-2"></div>
+  <div class="mist-overlay mist-overlay-3"></div>
+
+  <header>
+    <a class="home-link" id="homeLink" hidden></a>
+    <h1>Studio</h1>
+    <p class="subtitle">What I've been making, day by day</p>
+    <p class="stats" id="stats"></p>
+  </header>
+
+  <main>
+    <section class="panel activity">
+      <div class="activity-scroll">
+        <div class="activity-months" id="activityMonths"></div>
+        <div class="activity-grid" id="activityGrid"></div>
+      </div>
+      <div class="activity-legend">
+        <span>less</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>more</span><span class="legend-note"><i class="l2 has-audio" style="position:relative"></i> music</span>
+      </div>
+    </section>
+
+    <section class="filters">
+      <div class="filter-row">
+        <div class="segmented" id="categoryTabs"></div>
+        <div class="toggles">
+          <label class="toggle" id="publicToggle" hidden title="Show only what &quot;npm run publish&quot; would include">
+            <input type="checkbox" id="publicOnly" /> Public only<span class="dot"></span>
+          </label>
+          <label class="toggle" id="hiddenToggle" hidden>
+            <input type="checkbox" id="showHidden" /> Show hidden
+          </label>
+        </div>
+      </div>
+      <div class="chips" id="projectChips"></div>
+    </section>
+
+    <section class="panel project-intro" id="projectIntro" hidden></section>
+
+    <section class="feed" id="feed"></section>
+  </main>
+
+  <footer>
+    <p id="builtAt"></p>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" id="lbClose" aria-label="Close">×</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Next">›</button>
+    <figure>
+      <div class="lb-media" id="lbMedia"></div>
+      <figcaption id="lbCaption"></figcaption>
+    </figure>
+  </div>
+
+  <div class="player" id="player" hidden>
+    <button class="pl-toggle" id="plToggle" aria-label="Play">▶</button>
+    <div class="pl-info">
+      <div class="pl-title" id="plTitle"></div>
+      <div class="pl-meta" id="plMeta"></div>
+    </div>
+    <div class="pl-progress" id="plProgress"><div class="pl-fill" id="plFill"></div></div>
+    <span class="pl-time" id="plTime"></span>
+    <button class="pl-close" id="plClose" aria-label="Close player">×</button>
+    <audio id="plAudio" preload="none"></audio>
+  </div>
+
+  <script src="log-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
