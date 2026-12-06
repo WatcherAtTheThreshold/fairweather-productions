@@ -281,6 +281,12 @@ main { max-width: 1100px; margin: 0 auto; padding: 2rem 1rem; }
   border-radius: 8px;
   display: block;
 }
+.lb-media { transition: transform 0.25s ease; touch-action: pan-y pinch-zoom; }
+.lb-media.enter-next { animation: lb-enter-next 0.25s ease-out; }
+.lb-media.enter-prev { animation: lb-enter-prev 0.25s ease-out; }
+@keyframes lb-enter-next { from { opacity: 0; transform: translateX(60px); } to { opacity: 1; transform: none; } }
+@keyframes lb-enter-prev { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .lb-media.enter-next, .lb-media.enter-prev { animation: none; } }
 .lb-media img.pixel { min-width: min(512px, 80vw); image-rendering: auto; }
 figcaption { text-align: center; color: var(--text-2); font-size: 0.95rem; line-height: 1.5; }
 figcaption .meta { color: var(--text-dim); font-size: 0.85rem; }

@@ -364,7 +364,7 @@
     const kind = item.kind === 'blend' ? 'Blender file preview' : item.kind;
     $('lbCaption').innerHTML = `
       ${item.caption ? `<div>${esc(item.caption)}</div>` : ''}
-      <div class="meta">${esc(item.file)} · ${esc(project)} · ${longShortDate(item.date)} · ${kind}${item.hidden ? ' · hidden' : ''}${LOG.private ? (item.public ? ' · public' : ' · not public') : ''}</div>
+      <div class="meta">${current + 1} / ${lightboxList.length} · ${esc(item.file)} · ${esc(project)} · ${longShortDate(item.date)} · ${kind}${item.hidden ? ' · hidden' : ''}${LOG.private ? (item.public ? ' · public' : ' · not public') : ''}</div>
       ${LOG.private ? `<div class="id"><code>${esc(item.id)}</code><button class="copy" data-copy="${esc(item.id)}">Copy ID</button></div>` : ''}`;
     $('lightbox').hidden = false;
     document.body.style.overflow = 'hidden';
@@ -391,6 +391,50 @@
     const copy = e.target.closest('[data-copy]');
     if (copy) copyId(copy);
   });
+  // ---- swipe (phones and tablets) ----
+  // Left/right moves through every picture in the log; down closes.
+  // The picture follows the finger, then slides in from the side it came from.
+  const SWIPE = 60;
+  let touch = null;
+  const lbMedia = $('lbMedia');
+  const setDrag = (x, y) => {
+    lbMedia.style.transform = x || y ? `translate(${x}px, ${y}px)` : '';
+    $('lightbox').style.opacity = y > 0 ? String(Math.max(0.4, 1 - y / 400)) : '';
+  };
+  $('lightbox').addEventListener('touchstart', (e) => {
+    // Leave video controls, pinch-zoom and the caption buttons alone
+    if (e.touches.length !== 1 || e.target.closest('video, button, a')) return (touch = null);
+    touch = { x: e.touches[0].clientX, y: e.touches[0].clientY, axis: null };
+    lbMedia.style.transition = 'none';
+  }, { passive: true });
+  $('lightbox').addEventListener('touchmove', (e) => {
+    if (!touch) return;
+    if (e.touches.length !== 1) return ((touch = null), setDrag(0, 0));
+    const dx = e.touches[0].clientX - touch.x;
+    const dy = e.touches[0].clientY - touch.y;
+    if (!touch.axis && Math.hypot(dx, dy) > 10) touch.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+    if (touch.axis === 'x') setDrag(dx, 0);
+    if (touch.axis === 'y' && dy > 0) setDrag(0, dy);
+    touch.dx = dx;
+    touch.dy = dy;
+  }, { passive: true });
+  $('lightbox').addEventListener('touchend', () => {
+    if (!touch) return;
+    const { axis, dx = 0, dy = 0 } = touch;
+    touch = null;
+    lbMedia.style.transition = '';
+    setDrag(0, 0);
+    if (axis === 'x' && Math.abs(dx) > SWIPE && lightboxList.length > 1) {
+      showItem(current + (dx < 0 ? 1 : -1));
+      lbMedia.classList.remove('enter-next', 'enter-prev');
+      void lbMedia.offsetWidth; // restart the animation
+      lbMedia.classList.add(dx < 0 ? 'enter-next' : 'enter-prev');
+    } else if (axis === 'y' && dy > SWIPE * 1.5) {
+      closeLightbox();
+    }
+  });
+  $('lightbox').addEventListener('touchcancel', () => ((touch = null), setDrag(0, 0)));
+
   document.addEventListener('keydown', (e) => {
     if ($('lightbox').hidden) return;
     if (e.key === 'Escape') closeLightbox();
