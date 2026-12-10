@@ -215,6 +215,16 @@ main { max-width: 1100px; margin: 0 auto; padding: 2rem 1rem; }
 .note p + p, .note ul + p, .note p + ul { margin-top: 0.6rem; }
 .note ul { padding-left: 1.2rem; }
 .note a { color: rgba(var(--blue-light), 1); }
+.note mark {
+  color: var(--text);
+  background: rgba(var(--blue), 0.3);
+  border-radius: 4px;
+  padding: 0 0.25em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.note hr { border: 0; border-top: 1px solid var(--border); margin: 1rem 0; max-width: 12rem; }
+.note .spacer { height: 1rem; }
 .note h3, .note h4, .note h5 { font-family: 'Cormorant Garamond', serif; font-weight: 500; color: var(--text); margin-top: 0.5rem; }
 
 .grid {
